@@ -4,6 +4,8 @@ Open the notebook in Google Colab, confirm the runtime is using a T4 GPU, run al
 
 https://colab.research.google.com/github/Ahmed-Anwar-PMO/aleena-oos-colab-worker/blob/main/Aleena_OOS_GPU_Worker.ipynb
 
-The first cell uploads the local `credentials.json` directly into the temporary Colab runtime. The worker uses it to publish a CUDA heartbeat in `_OOS_System`, prioritizes `pending_local` jobs in `_OOS_Colab_Image_Queue`, runs FashionSigLIP on the Colab GPU, and writes ranked Shopify candidates back to the queue.
+The first cell uploads the local `credentials.json` directly into the temporary Colab runtime. The worker uses it to publish a versioned CUDA heartbeat in `_OOS_System`, prioritizes `pending_local` jobs in `_OOS_Colab_Image_Queue`, indexes every Shopify gallery image, returns up to 100 FashionSigLIP product candidates, and writes the ranked results back to the queue.
+
+Restart and run all notebook cells after a worker release. The local app rejects an outdated heartbeat so it cannot silently reuse the old featured-image-only catalog index.
 
 No API keys or service-account credentials are stored in this repository, release, or payload.
